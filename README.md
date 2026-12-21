@@ -58,9 +58,9 @@ python3 -m http.server 8080
 - **Contact form:** `js/main.js` currently validates and shows a success message
   client-side only. To actually deliver messages, point the form at a backend or
   a service such as Formspree / Web3Forms (set the form `action` and `method`).
-- **Phone number & email:** placeholder phone `+91 00000 00000` and
-  `info@arnacrops.com` appear in every footer and on the contact page — update
-  them with real details.
+- **Phone numbers & email:** the India office (`+91 98599 41941`), Australia
+  office (`+61 405 441 476`) and `sales@arnacropscience.com` appear in every
+  footer and on the contact page — edit there if any of these change.
 - **Images:** photographs live in `assets/images/` and are applied as CSS
   backgrounds. Swap any file (keep the same filename) to change that visual, or
   edit the `.media-*` / `.hero-*` rules in `css/style.css`. Current photos are
