@@ -141,10 +141,11 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.18;
    HERO
    ============================================================ */
 .hero {
-  position: relative; color: #fff; overflow: hidden;
-  background:
-    linear-gradient(120deg, rgba(12,59,34,.93) 0%, rgba(17,94,54,.82) 45%, rgba(26,138,82,.62) 100%),
-    radial-gradient(circle at 80% 20%, var(--green-500), var(--green-900) 70%);
+  position: relative; color: #fff; overflow: hidden; background-color: var(--green-900);
+  background-image:
+    linear-gradient(120deg, rgba(12,59,34,.92) 0%, rgba(17,94,54,.80) 45%, rgba(26,138,82,.55) 100%),
+    url("../assets/images/hero-home.jpg");
+  background-size: cover; background-position: center;
 }
 .hero::after {
   content: ""; position: absolute; inset: 0;
@@ -162,7 +163,16 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.18;
 
 /* Page hero (interior) */
 .page-hero { position: relative; color: #fff; text-align: center; overflow: hidden;
-  background: linear-gradient(120deg, var(--green-900), var(--green-700)); }
+  background-color: var(--green-900); background-size: cover; background-position: center;
+  background-image: linear-gradient(120deg, rgba(12,59,34,.90), rgba(17,94,54,.74)); }
+/* Per-page hero photographs (overlay kept for text contrast) */
+.page-hero.hero-about   { background-image: linear-gradient(120deg, rgba(12,59,34,.86), rgba(17,94,54,.70)), url("../assets/images/harvest.jpg"); }
+.page-hero.hero-tech    { background-image: linear-gradient(120deg, rgba(12,59,34,.88), rgba(17,94,54,.72)), url("../assets/images/research.jpg"); }
+.page-hero.hero-ag      { background-image: linear-gradient(120deg, rgba(12,59,34,.84), rgba(17,94,54,.66)), url("../assets/images/field.jpg"); }
+.page-hero.hero-dairy   { background-image: linear-gradient(120deg, rgba(12,59,34,.82), rgba(17,94,54,.62)), url("../assets/images/herd.jpg"); }
+.page-hero.hero-health  { background-image: linear-gradient(120deg, rgba(12,59,34,.86), rgba(17,94,54,.70)), url("../assets/images/heart.jpg"); }
+.page-hero.hero-invest  { background-image: linear-gradient(120deg, rgba(12,59,34,.88), rgba(17,94,54,.72)), url("../assets/images/finance.jpg"); }
+.page-hero.hero-contact { background-image: linear-gradient(120deg, rgba(12,59,34,.86), rgba(17,94,54,.70)), url("../assets/images/field.jpg"); }
 .page-hero::after { content: ""; position: absolute; inset: 0;
   background-image: radial-gradient(rgba(255,255,255,.06) 1.5px, transparent 1.5px); background-size: 26px 26px; }
 .page-hero-inner { position: relative; z-index: 2; padding: 86px 0 78px; }
@@ -213,13 +223,18 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.18;
   border-radius: var(--radius-lg); min-height: 380px; position: relative; overflow: hidden;
   box-shadow: var(--shadow); display: grid; place-items: center; color: #fff;
 }
-.media-leaf  { background: linear-gradient(135deg, var(--green-700), var(--green-500)); }
-.media-dairy { background: linear-gradient(135deg, #2b7a78, var(--green-500)); }
-.media-health{ background: linear-gradient(135deg, #1f6f8b, #2aa56b); }
-.media-tech  { background: linear-gradient(135deg, var(--green-900), var(--green-600)); }
-.media-about { background: linear-gradient(135deg, var(--green-800), var(--green-400)); }
+/* Photo media blocks — green tint overlay keeps the icon/text readable */
+.media-leaf  { background: linear-gradient(135deg, rgba(12,59,34,.52), rgba(26,138,82,.30)), url("../assets/images/crop.jpg") center/cover; }
+.media-dairy { background: linear-gradient(135deg, rgba(12,59,34,.50), rgba(26,138,82,.28)), url("../assets/images/dairy.jpg") center/cover; }
+.media-health{ background: linear-gradient(135deg, rgba(12,59,34,.52), rgba(26,138,82,.30)), url("../assets/images/healthcare.jpg") center/cover; }
+.media-tech  { background: linear-gradient(135deg, rgba(12,59,34,.58), rgba(26,138,82,.34)), url("../assets/images/lab.jpg") center/cover; }
+.media-about { background: linear-gradient(135deg, rgba(12,59,34,.50), rgba(26,138,82,.28)), url("../assets/images/seedling.jpg") center/cover; }
+/* Per-element photo overrides (two classes → win over the defaults above) */
+.split-media.img-harvest  { background: linear-gradient(135deg, rgba(12,59,34,.50), rgba(26,138,82,.28)), url("../assets/images/harvest.jpg") center/cover; }
+.split-media.img-milk     { background: linear-gradient(135deg, rgba(12,59,34,.48), rgba(26,138,82,.26)), url("../assets/images/milk.jpg") center/cover; }
+.split-media.img-research { background: linear-gradient(135deg, rgba(12,59,34,.52), rgba(26,138,82,.30)), url("../assets/images/research.jpg") center/cover; }
 .split-media .media-icon { width: 96px; height: 96px; opacity: .92; }
-.split-media .media-icon svg { width: 100%; height: 100%; fill: rgba(255,255,255,.9); }
+.split-media .media-icon svg { width: 100%; height: 100%; fill: rgba(255,255,255,.92); filter: drop-shadow(0 4px 12px rgba(0,0,0,.45)); }
 .split-media::after { content:""; position:absolute; inset:0;
   background-image: radial-gradient(rgba(255,255,255,.08) 1.5px, transparent 1.5px); background-size: 24px 24px; }
 
@@ -246,7 +261,7 @@ h1, h2, h3, h4 { font-family: var(--head); color: var(--ink); line-height: 1.18;
 }
 .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
 .product-top { height: 160px; display: grid; place-items: center; position: relative; }
-.product-top svg { width: 64px; height: 64px; fill: rgba(255,255,255,.92); z-index: 1; }
+.product-top svg { width: 64px; height: 64px; fill: rgba(255,255,255,.95); z-index: 1; filter: drop-shadow(0 4px 12px rgba(0,0,0,.5)); }
 .product-top::after { content:""; position:absolute; inset:0;
   background-image: radial-gradient(rgba(255,255,255,.1) 1.5px, transparent 1.5px); background-size: 22px 22px; }
 .product-tag { position: absolute; top: 14px; left: 14px; z-index: 2; font-size: .72rem; font-weight: 600;

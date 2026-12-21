@@ -25,7 +25,8 @@ can be hosted anywhere with zero build steps and minimal running cost.
 ├── index.html, about.html, technology.html, …   # pages
 ├── css/style.css        # full design system (one stylesheet)
 ├── js/main.js           # nav, scroll reveal, counters, contact form
-└── assets/favicon.svg   # logo / favicon
+├── assets/favicon.svg   # logo / favicon
+└── assets/images/       # category photographs (hero, products, lab, etc.)
 ```
 
 ## Features
@@ -35,9 +36,11 @@ can be hosted anywhere with zero build steps and minimal running cost.
 - Animated stat counters and scroll-reveal sections.
 - Reusable component styles: cards, product cards, split sections, CTA bands,
   team/testimonial cards, contact form.
-- No external image dependencies — visuals use CSS gradients + inline SVG, so
-  the site loads fast and has nothing to license or download.
-- Only external resource is Google Fonts (Inter + Poppins).
+- Category photography for every page (fields, crops, dairy, lab, healthcare,
+  finance), stored locally in `assets/images/` so the site is fully
+  self-contained with no third-party image hotlinks to break.
+- Photos sit under a green gradient overlay that keeps all text/icons legible.
+- Only external runtime resource is Google Fonts (Inter + Poppins).
 
 ## Running locally
 
@@ -58,8 +61,11 @@ python3 -m http.server 8080
 - **Phone number & email:** placeholder phone `+91 00000 00000` and
   `info@arnacrops.com` appear in every footer and on the contact page — update
   them with real details.
-- **Images:** to use real photography, replace the `.split-media` / `.product-top`
-  gradient blocks with `<img>` tags.
+- **Images:** photographs live in `assets/images/` and are applied as CSS
+  backgrounds. Swap any file (keep the same filename) to change that visual, or
+  edit the `.media-*` / `.hero-*` rules in `css/style.css`. Current photos are
+  from Unsplash (free for commercial use, no attribution required); replace them
+  with ARNA's own product/field photography when available.
 
 ## Notes
 
